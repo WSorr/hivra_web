@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hivra | Person-First Runtime</title>
-    <meta name="description" content="Hivra explores a digital foundation you control: your own identity, authenticated history, and direct relationships, with applications and shared infrastructure around them.">
+    <meta name="description" content="Start with your own Capsule, add personal tools, use existing services, and keep your identity, history, and relationships as your tools change.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://hivra.space/">
     <meta property="og:type" content="website">
@@ -21,6 +21,7 @@
     <link rel="icon" href="pictures/favicon.ico" type="image/x-icon">
     <link rel="icon" href="pictures/favicon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -40,623 +41,9 @@
         ]
     }
     </script>
-    <style>
-        .hero {
-            background:
-                linear-gradient(135deg, rgba(255, 138, 61, 0.12), transparent 38%),
-                linear-gradient(225deg, rgba(115, 217, 207, 0.12), transparent 34%),
-                var(--surface);
-            border: 1px solid var(--surface-border);
-            border-radius: calc(var(--radius-lg) + 4px);
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            padding: 32px;
-            display: grid;
-            gap: 24px;
-            grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
-            align-items: center;
-        }
-
-        .hero::before,
-        .hero::after {
-            content: "";
-            position: absolute;
-            border-radius: 999px;
-            filter: blur(10px);
-            opacity: 0.55;
-            pointer-events: none;
-        }
-
-        .hero::before {
-            width: 240px;
-            height: 240px;
-            top: -120px;
-            right: -80px;
-            background: radial-gradient(circle, rgba(255, 138, 61, 0.3), transparent 70%);
-        }
-
-        .hero::after {
-            width: 280px;
-            height: 280px;
-            bottom: -120px;
-            left: -80px;
-            background: radial-gradient(circle, rgba(115, 217, 207, 0.22), transparent 72%);
-        }
-
-        .hero-copy {
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-copy h1 {
-            margin: 14px 0 14px;
-            font-family: "Iowan Old Style", "Palatino Linotype", serif;
-            font-size: clamp(2.2rem, 5vw, 4.2rem);
-            line-height: 0.98;
-            letter-spacing: -0.03em;
-        }
-
-        .hero-copy p {
-            color: var(--muted);
-            max-width: 70ch;
-        }
-
-        .hero-actions {
-            margin-top: 22px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .hero-primary,
-        .hero-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 50px;
-            padding: 0 20px;
-            border-radius: 999px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: 180ms ease;
-        }
-
-        .hero-primary {
-            color: #08141a;
-            background: linear-gradient(135deg, var(--primary), #ffbb6b);
-            box-shadow: 0 16px 30px rgba(255, 138, 61, 0.18);
-        }
-
-        .hero-secondary {
-            color: var(--text);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .hero-primary:hover,
-        .hero-secondary:hover {
-            transform: translateY(-2px);
-        }
-
-        .hero-note {
-            margin-top: 20px;
-            padding: 14px;
-            border-radius: var(--radius-md);
-            background: rgba(5, 15, 21, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--muted);
-            max-width: 560px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-note strong {
-            color: var(--text);
-        }
-
-        .hero-note-grid {
-            margin-top: 10px;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            color: var(--muted);
-        }
-
-        .hero-note-grid span {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 34px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.05);
-            font-size: 0.85rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .panel-grid {
-            margin-top: 18px;
-            display: grid;
-            gap: 14px;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .model-panel {
-            padding: 22px;
-            border-radius: var(--radius-lg);
-            background: var(--surface);
-            border: 1px solid var(--surface-border);
-            box-shadow: var(--shadow);
-        }
-
-        .model-panel strong {
-            color: var(--text);
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .model-panel p,
-        .model-panel ul {
-            color: var(--muted);
-        }
-
-        .model-panel ul {
-            margin: 10px 0 0;
-            padding-left: 18px;
-            display: grid;
-            gap: 8px;
-        }
-
-        .panel-note {
-            padding: 8px 12px;
-            border-radius: 999px;
-            background: rgba(115, 217, 207, 0.11);
-            color: #d8fbf6;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 10px;
-            display: inline-flex;
-        }
-
-        .section-title {
-            margin: 12px 0 12px;
-            font-size: clamp(1.9rem, 4vw, 3rem);
-            line-height: 1;
-            font-family: "Iowan Old Style", "Palatino Linotype", serif;
-            letter-spacing: -0.03em;
-        }
-
-        .section-text {
-            color: var(--muted);
-            max-width: 82ch;
-            margin: 0;
-        }
-
-        .axis-grid {
-            margin-top: 18px;
-            display: grid;
-            gap: 14px;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .axis-grid .model-panel {
-            padding: 18px;
-        }
-
-        .boundary-grid {
-            margin-top: 18px;
-            display: grid;
-            gap: 14px;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .capsule-chart {
-            margin-top: 18px;
-            border-radius: var(--radius-lg);
-            background: var(--surface);
-            border: 1px solid var(--surface-border);
-            box-shadow: var(--shadow);
-            padding: 20px;
-        }
-
-        .chart-caption {
-            color: var(--muted);
-            margin: 0;
-            font-size: 0.94rem;
-        }
-
-        .interaction-status {
-            margin: 0 0 10px;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 8px;
-            list-style: none;
-        }
-
-        .status-chip {
-            padding: 9px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(8, 20, 26, 0.66);
-            color: var(--muted);
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-align: center;
-            letter-spacing: 0.01em;
-            transition: 220ms ease;
-        }
-
-        .status-chip.active {
-            color: #eafcf9;
-            border-color: rgba(115, 217, 207, 0.58);
-            background: rgba(115, 217, 207, 0.14);
-            box-shadow: 0 12px 24px rgba(115, 217, 207, 0.16);
-            animation: statusPulse 2.6s infinite;
-        }
-
-        .interaction-graph {
-            position: relative;
-            height: 258px;
-            border-radius: var(--radius-md);
-            background:
-                linear-gradient(180deg, rgba(255, 138, 61, 0.08), rgba(115, 217, 207, 0.05)),
-                rgba(8, 20, 26, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .graph-svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .graph-edge {
-            fill: none;
-            stroke-width: 3;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            opacity: 0.35;
-            transition: 220ms ease;
-            stroke-dasharray: 12 10;
-            stroke-dashoffset: 2;
-        }
-
-        .graph-edge.active {
-            opacity: 1;
-            stroke-dashoffset: 0;
-            filter: drop-shadow(0 0 9px rgba(115, 217, 207, 0.45));
-            animation: edgeFlow 1.25s linear infinite;
-        }
-
-        .edge-request { stroke: #7de7f5; }
-        .edge-decision { stroke: var(--primary); }
-        .edge-exec { stroke: #79e38e; }
-        .edge-reconcile { stroke: #9a77ff; }
-        .edge-result { stroke: rgba(115, 217, 207, 0.85); }
-
-        .graph-node {
-            position: absolute;
-            --node-x-shift: 0px;
-            width: clamp(165px, 31%, 250px);
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(8, 20, 26, 0.75);
-            color: var(--text);
-            padding: 10px;
-            box-shadow: var(--shadow);
-            transition: 220ms ease;
-            opacity: 0.58;
-            transform: translate(var(--node-x-shift), 0);
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .graph-node.active {
-            opacity: 1;
-            transform: translate(var(--node-x-shift), -4px);
-            border-color: rgba(255, 138, 61, 0.7);
-            box-shadow: 0 14px 30px rgba(255, 138, 61, 0.22);
-        }
-
-        .node-person { left: 4%; top: 20px; }
-        .node-capability { left: 50%; top: 20px; --node-x-shift: -50%; }
-        .node-adapter { right: 4%; top: 20px; }
-        .node-receipt { left: 50%; top: 160px; --node-x-shift: -50%; width: clamp(185px, 34%, 250px); }
-
-        .graph-node strong {
-            margin-bottom: 4px;
-            display: block;
-            font-size: 0.93rem;
-        }
-
-        .graph-chip {
-            margin-top: 6px;
-            display: inline-flex;
-            padding: 4px 8px;
-            border-radius: 999px;
-            font-size: 0.73rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #dff7f5;
-            background: rgba(10, 31, 41, 0.72);
-            border: 1px solid rgba(115, 217, 207, 0.24);
-            pointer-events: none;
-        }
-
-        .graph-node.node-capability .graph-chip,
-        .node-receipt .graph-chip {
-            color: #fff4e0;
-        }
-
-        .graph-node.node-capability {
-            border-color: rgba(255, 138, 61, 0.52);
-        }
-
-        .node-receipt .graph-chip {
-            background: rgba(123, 228, 149, 0.16);
-        }
-
-        .graph-token {
-            position: absolute;
-            z-index: 4;
-            left: 8%;
-            top: 55px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--secondary);
-            box-shadow: 0 0 16px rgba(115, 217, 207, 0.8);
-            pointer-events: none;
-            transition: opacity 240ms ease;
-            animation: fallbackTokenRun 7s infinite cubic-bezier(0.45, 0, 0.55, 1);
-        }
-
-        .interaction-graph.is-js-driven .graph-token {
-            animation: none;
-        }
-
-        .graph-token::before {
-            content: "";
-            position: absolute;
-            inset: -8px;
-            border-radius: 50%;
-            border: 1px solid rgba(115, 217, 207, 0.5);
-            animation: tokenPulse 1.2s ease-in-out infinite;
-            opacity: 0.5;
-        }
-
-        .graph-token::after {
-            content: "";
-            position: absolute;
-            inset: -22px;
-            border-radius: 50%;
-            border: 1px solid rgba(115, 217, 207, 0.32);
-            opacity: 0;
-            animation: tokenHalo 2.4s infinite ease-out;
-        }
-
-        .two-col {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            }
-
-        .cta-panel {
-            margin-top: 16px;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 14px;
-            align-items: center;
-            border-radius: var(--radius-lg);
-            background: var(--surface);
-            border: 1px solid var(--surface-border);
-            box-shadow: var(--shadow);
-            padding: 24px;
-        }
-
-        .cta-panel h2 {
-            margin: 10px 0 10px;
-            font-family: "Iowan Old Style", "Palatino Linotype", serif;
-            font-size: clamp(1.8rem, 3vw, 2.4rem);
-            line-height: 1;
-            letter-spacing: -0.03em;
-        }
-
-        .cta-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: flex-end;
-        }
-
-        .cta-link,
-        .release-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 48px;
-            padding: 0 20px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: 180ms ease;
-        }
-
-        .cta-link {
-            color: #08141a;
-            background: linear-gradient(135deg, var(--secondary), #a6efe8);
-        }
-
-        .release-link {
-            color: var(--text);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .cta-link:hover,
-        .release-link:hover {
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 1100px) {
-            .hero-grid,
-            .panel-grid,
-            .axis-grid,
-            .boundary-grid,
-            .two-col,
-            .cta-panel {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 720px) {
-            .hero-grid {
-                padding: 22px;
-            }
-
-            .hero-actions,
-            .cta-links {
-                flex-direction: column;
-            }
-
-            .hero-actions a,
-            .cta-links a {
-                width: 100%;
-            }
-
-            .hero-note-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @keyframes edgeFlow {
-            0% {
-                stroke-dashoffset: 40;
-            }
-
-            100% {
-                stroke-dashoffset: 0;
-            }
-        }
-
-        @keyframes statusPulse {
-            0%, 100% {
-                box-shadow: 0 12px 24px rgba(115, 217, 207, 0.16);
-            }
-
-            50% {
-                box-shadow: 0 0 0 rgba(115, 217, 207, 0);
-            }
-        }
-
-        @keyframes tokenPulse {
-            0%, 100% { transform: scale(1); opacity: 0.45; }
-            50% { transform: scale(1.38); opacity: 0.05; }
-        }
-
-        @keyframes tokenHalo {
-            0% { opacity: 0; transform: scale(0.55); }
-            24% { opacity: 0.55; transform: scale(1); }
-            100% { opacity: 0; transform: scale(1.45); }
-        }
-
-        @keyframes fallbackTokenRun {
-            0%, 8% {
-                left: 8%;
-                top: 55px;
-                opacity: 0.85;
-            }
-
-            25% {
-                left: 49%;
-                top: 55px;
-                opacity: 1;
-            }
-
-            42% {
-                left: 88%;
-                top: 55px;
-                opacity: 1;
-            }
-
-            58% {
-                left: 49%;
-                top: 166px;
-                opacity: 1;
-            }
-
-            78% {
-                left: 8%;
-                top: 55px;
-                opacity: 1;
-            }
-
-            100% {
-                left: 8%;
-                top: 55px;
-                opacity: 0.85;
-            }
-        }
-
-        @media (max-width: 720px) {
-            .interaction-status {
-                grid-template-columns: 1fr;
-            }
-
-            .interaction-graph {
-                height: 320px;
-            }
-
-            .graph-node {
-                width: min(42%, 140px);
-                padding: 8px;
-            }
-
-            .graph-node strong {
-                font-size: 0.78rem;
-                line-height: 1.1;
-            }
-
-            .graph-chip {
-                font-size: 0.58rem;
-                padding: 3px 6px;
-            }
-
-            .node-person {
-                left: 12px;
-                top: 18px;
-            }
-
-            .node-capability {
-                left: auto;
-                right: 12px;
-                top: 18px;
-                --node-x-shift: 0px;
-            }
-
-            .node-adapter {
-                right: 12px;
-                top: 178px;
-            }
-
-            .node-receipt {
-                left: 12px;
-                top: 178px;
-                width: min(42%, 140px);
-                --node-x-shift: 0px;
-            }
-        }
-    </style>
 </head>
-<body>
+<body class="home-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="header">
         <div class="header-container">
             <a href="index.html" class="logo" aria-label="Hivra home">
@@ -665,12 +52,12 @@
                 </span>
                 <span class="logo-wordmark">Hivra</span>
             </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
                 <span class="nav-toggle-line"></span>
                 <span class="nav-toggle-line"></span>
                 <span class="nav-toggle-line"></span>
             </button>
-            <nav class="nav">
+            <nav class="nav" id="primary-nav" aria-label="Primary">
                 <a href="index.html" class="nav-link" aria-current="page">Home</a>
                 <a href="network-v2.html" class="nav-link">State</a>
                 <a href="about.html" class="nav-link">About</a>
@@ -679,233 +66,280 @@
         </div>
     </header>
 
-    <main class="main-content">
+    <main id="main-content" class="main-content" tabindex="-1">
         <div class="container">
-            <section class="hero reveal" style="--reveal-delay: 0ms">
-                <div class="hero-grid">
-                    <article class="hero-copy">
-                        <span class="eyebrow">Hivra</span>
-                        <h1>Your own foundation for life online.</h1>
-                        <p>
-                            Usually, going online starts with an app, an account, and the rules of its operator.
-                            Hivra explores another starting point: a digital foundation you establish and
-                            control, then use alongside the apps and service accounts you already have.
-                        </p>
-                        <p>
-                            We call it a Capsule. It holds your identity, signed history, and your side of
-                            relationships with other independent participants. Hivra is a working experiment
-                            in this approach, called a Person-First Runtime.
-                        </p>
-                        <div class="hero-actions">
-                            <a href="about.html" class="hero-primary">Read architecture</a>
-                            <a href="network-v2.html" class="hero-secondary">Open state explorer</a>
-                        </div>
-                        <p class="hero-note">
-                            <strong>Durable participants and relationships.</strong> Replaceable software and infrastructure.
-                            <span class="hero-note-grid">
-                                <span>Your own identity</span>
-                                <span>History you keep</span>
-                                <span>Pairwise relationships</span>
-                                <span>Applications you choose</span>
-                            </span>
-                        </p>
-                    </article>
+            <section class="home-hero" aria-labelledby="home-title">
+                <div>
+                    <span class="eyebrow">Person-First Runtime</span>
+                    <h1 id="home-title">Your own foundation for life online.</h1>
+                    <p class="hero-claim">You don't have to wait for the world to change before you can start changing your own digital environment.</p>
+                    <p class="hero-summary">A Capsule is a place for your identity, signed history, and relationships. Add tools you choose and use them alongside the services you already have.</p>
+                    <div class="home-actions">
+                        <a href="about.html" class="home-button home-button--primary">Read architecture</a>
+                        <a href="network-v2.html" class="home-button">Open state explorer</a>
+                    </div>
+                    <a href="#test-downloads" class="home-link hero-download">Download test build</a>
+                </div>
+
+                <figure class="scheme-panel">
+                    <svg class="scheme" viewBox="0 0 408 353" role="img" aria-labelledby="map-title" aria-describedby="map-desc" focusable="false">
+                        <title id="map-title">One Capsule and the capabilities around it</title>
+                        <desc id="map-desc">The Core holds identity, signed history, and trusted links. Built-in Capsule Analyst can use the shared AI Runtime with replaceable models. The installed Jack and Moltbook drones reach their own external services; Moltbook can use the AI Runtime. Other Capsules are optional peers. Future drones are an extension of the model, not required tools.</desc>
+                        <rect class="scope" x="14" y="12" width="379" height="264" rx="16"/>
+                        <text class="diagram-code" x="30" y="37">YOUR CAPSULE</text>
+                        <rect class="core" x="30" y="50" width="348" height="67" rx="10"/>
+                        <circle class="root-port" cx="48" cy="73" r="4"/>
+                        <text x="60" y="79">Core</text>
+                        <text class="diagram-note" x="44" y="101">Identity, signed history, trusted links</text>
+                        <path class="rail-wire" d="M30 127H378"/>
+                        <path class="wire" d="M199 162h10 M204 203v-7h90v-8 M85 261v41 M204 261v41"/>
+                        <path class="trust-wire" d="M378 83h22v242h-22"/>
+                        <rect class="module" x="30" y="137" width="169" height="51" rx="9"/>
+                        <text x="42" y="158">Capsule Analyst</text>
+                        <text class="diagram-note" x="42" y="176">Built-in personal context</text>
+                        <rect class="module" x="209" y="137" width="169" height="51" rx="9"/>
+                        <text x="221" y="158">AI Runtime</text>
+                        <text class="diagram-note" x="221" y="176">Replaceable models</text>
+                        <rect class="module" x="30" y="203" width="110" height="58" rx="9"/>
+                        <text class="diagram-compact" x="40" y="226">Jack Ventura</text>
+                        <text class="diagram-note" x="40" y="246">WASM drone</text>
+                        <rect class="module" x="149" y="203" width="110" height="58" rx="9"/>
+                        <text class="diagram-compact" x="159" y="226">Moltbook</text>
+                        <text class="diagram-note" x="159" y="246">WASM drone</text>
+                        <rect class="future" x="268" y="203" width="110" height="58" rx="9"/>
+                        <text class="diagram-compact" x="278" y="226">Future drones</text>
+                        <text class="diagram-note" x="278" y="246">Extensions</text>
+                        <rect class="external" x="30" y="302" width="110" height="46" rx="8"/>
+                        <text class="diagram-compact" text-anchor="middle" x="85" y="330">Exchange</text>
+                        <rect class="external" x="149" y="302" width="110" height="46" rx="8"/>
+                        <text class="diagram-compact" text-anchor="middle" x="204" y="323">Agent network</text>
+                        <text class="diagram-note" text-anchor="middle" x="204" y="339">External service</text>
+                        <rect class="external" x="268" y="302" width="110" height="46" rx="8"/>
+                        <text class="diagram-compact" text-anchor="middle" x="323" y="323">Other Capsules</text>
+                        <text class="diagram-note" text-anchor="middle" x="323" y="339">Optional peers</text>
+                    </svg>
+                    <figcaption class="scheme-caption"><b>Capsule map</b> The foundation stays yours as the tools change.</figcaption>
+                </figure>
+            </section>
+
+            <section id="one-person" class="home-chapter home-split solo-chapter" aria-labelledby="solo-title">
+                <div>
+                    <p class="home-kicker"><span>01</span> The starting point</p>
+                    <h2 class="home-title" id="solo-title">It starts with one person.</h2>
+                </div>
+                <div class="home-prose">
+                    <p>You are a person before you sign up for an app or join an organization. Start a Capsule on your device, establish your identity, keep your own history, add tools, and decide what work to delegate.</p>
+                    <p class="home-pull">Your Capsule can be useful even if nobody else in the world uses Hivra.</p>
+                    <p>You don't need another participant, a global people directory, or an account on a Hivra server. Other participants can open new possibilities without becoming a condition for starting.</p>
                 </div>
             </section>
 
-            <section class="section reveal" style="--reveal-delay: 70ms">
-                <div class="section-head">
+            <section id="intentions" class="home-chapter" aria-labelledby="intent-title">
+                <p class="home-kicker"><span>02</span> From intention to history</p>
+                <h2 class="home-title" id="intent-title">Intentions come before outcomes.</h2>
+                <p class="home-lede">An invitation starts with one person's intention. The other person can accept, decline, or never respond. The invitation already has a place in the sender's history before a shared relationship exists.</p>
+                <ol class="intent-flow">
+                    <li>
+                        <span class="flow-index" aria-hidden="true">01</span>
+                        <h3>Decide privately</h3>
+                        <p>You consider making a connection. A thought is not a Ledger entry.</p>
+                    </li>
+                    <li>
+                        <span class="flow-index" aria-hidden="true">02</span>
+                        <h3>Send an invitation</h3>
+                        <p>You use a Starter to make an explicit offer. Sending it adds a signed fact to your local Ledger.</p>
+                    </li>
+                    <li>
+                        <span class="flow-index" aria-hidden="true">03</span>
+                        <h3>Accept the invitation</h3>
+                        <p>If the recipient accepts, each Capsule records its side of the relationship. A decline or no response does not establish one.</p>
+                    </li>
+                    <li>
+                        <span class="flow-index" aria-hidden="true">04</span>
+                        <h3>Keep a history</h3>
+                        <p>Each Capsule keeps its own record of later changes to the relationship.</p>
+                    </li>
+                </ol>
+                <p class="home-note"><a class="home-link" href="network-v2.html#capsules">See how the State Explorer illustrates Starter history</a>.</p>
+            </section>
+
+            <section id="relationships" class="home-chapter home-split" aria-labelledby="relationship-title">
+                <div>
+                    <p class="home-kicker"><span>03</span> Core Trust Layer</p>
+                    <h2 class="home-title" id="relationship-title">A relationship can outlast an app.</h2>
+                    <p class="home-lede">Two people can establish a private relationship through their independent Capsules. Each keeps their identity and their signed side of the relationship in a local Ledger, not in an app's contact list or a global directory.</p>
+                    <div class="home-stack">
+                        <p><b>Relationships live in your Capsule.</b> Built-in Capsule Chat uses the relationships recorded in your Ledger. You can remove an installed tool and keep those relationships.</p>
+                        <p><b>Save a Capsule backup before moving devices or uninstalling Hivra.</b> Keep the backup somewhere you can access outside the app. Your recovery phrase restores your identity. The backup restores the signed history and relationships it contains.</p>
+                        <p><b>Trust is not access.</b> The relationship does not give a peer or an app permission to read private records or act on your behalf. Pair Consensus checks the state of this one pair when needed, not either person's full history. It is not approval for a trade or other action.</p>
+                    </div>
+                </div>
+                <figure class="scheme-panel relationship-figure">
+                    <svg class="scheme" viewBox="0 0 440 187" role="img" aria-labelledby="pair-title" aria-describedby="pair-desc" focusable="false">
+                        <title id="pair-title">Two independent Capsules, one private relationship</title>
+                        <desc id="pair-desc">A private link connects two participants. Each Capsule keeps its own identity and local Ledger. Only pair-specific state is checked when needed.</desc>
+                        <path class="trust-wire" d="M142 92h156"/>
+                        <text class="diagram-code" x="220" y="63" text-anchor="middle">PRIVATE LINK</text>
+                        <text class="diagram-note" x="220" y="118" text-anchor="middle">Invite and accept</text>
+                        <rect class="scope" x="10" y="26" width="132" height="130" rx="12"/>
+                        <rect class="scope" x="298" y="26" width="132" height="130" rx="12"/>
+                        <circle class="root-port" cx="28" cy="51" r="4"/>
+                        <circle class="root-port" cx="316" cy="51" r="4"/>
+                        <text x="39" y="56">Capsule A</text>
+                        <text x="327" y="56">Capsule B</text>
+                        <rect class="core" x="23" y="76" width="106" height="62" rx="7"/>
+                        <rect class="core" x="311" y="76" width="106" height="62" rx="7"/>
+                        <text class="diagram-note" x="34" y="101">Own identity</text>
+                        <text class="diagram-note" x="34" y="122">Local Ledger</text>
+                        <text class="diagram-note" x="322" y="101">Own identity</text>
+                        <text class="diagram-note" x="322" y="122">Local Ledger</text>
+                        <circle class="root-port" cx="142" cy="92" r="3"/>
+                        <circle class="root-port" cx="298" cy="92" r="3"/>
+                    </svg>
+                    <figcaption class="scheme-caption"><b>Pair scope</b> Shared relationship, independent histories.</figcaption>
+                </figure>
+            </section>
+
+            <section id="today" class="home-chapter" aria-labelledby="today-title">
+                <p class="home-kicker"><span>04</span> Capabilities in 1.x</p>
+                <h2 class="home-title" id="today-title">What can you do with a Capsule today?</h2>
+                <p class="home-lede">Use the same runtime for very different kinds of work. These examples don't require a network of people using Hivra.</p>
+                <div class="use-cases">
+                    <article id="jack" class="use-case use-case--jack">
+                        <p class="home-label">Installed / experimental</p>
+                        <h3>Jack Ventura</h3>
+                        <p class="case-purpose">Trading automation</p>
+                        <p>Install the WASM drone and connect your existing BingX account. Choose this device or a VPS and authorize a workflow. Jack supplies the trading logic; the runtime checks permissions and applies API credentials to permitted requests.</p>
+                        <p>The exchange uses its existing API. Jack is a trading experiment, not a finished trading product.</p>
+                        <a class="home-link case-reference" href="https://github.com/WSorr/Hivra-App/blob/main/docs/plugins/trading-plugin-mvp.md">Read the trading brief</a>
+                    </article>
+                    <article id="moltbook" class="use-case use-case--moltbook">
+                        <p class="home-label">Installed / WASM drone</p>
+                        <h3>Moltbook</h3>
+                        <p class="case-purpose">Digital representation</p>
+                        <p>The drone acts as a digital ambassador for Hivra on Moltbook, an existing social network of AI agents. It can observe discussions and use the shared AI Runtime to prepare posts and replies.</p>
+                        <p>You can preview without publishing, or authorize a scheduled workflow to publish and reply using scoped service credentials.</p>
+                        <a class="home-link case-reference" href="https://github.com/WSorr/Hivra-App/blob/main/docs/plugins/moltbook_engagement_lifecycle_v1.md">Read the Moltbook workflow</a>
+                    </article>
+                    <article id="analyst" class="use-case use-case--analyst">
+                        <p class="home-label">Built in / read only</p>
+                        <h3>Capsule Analyst</h3>
+                        <p class="case-purpose">Understand your Capsule</p>
+                        <p>Inspect local diagnostics and summaries of invitations and relationships without connecting AI. If you ask for analysis, preview the technical context that would go to the AI connection you authorize.</p>
+                        <p>In the separate History view, you can request an explanation of a selected Starter, invitation, or relationship. AI explanations are advisory: they don't change Core or replace signed facts.</p>
+                        <a class="home-link case-reference" href="https://github.com/WSorr/Hivra-App/blob/main/docs/architecture/capsule-ai-runtime.md#94-ai-3-capsule-analyst-checkpoint">Read about Capsule Analyst</a>
+                    </article>
+                </div>
+
+                <div id="ai-runtime" class="ai-band home-split home-chapter" aria-labelledby="ai-title">
                     <div>
-                        <span class="eyebrow">A different starting point</span>
-                        <h2 class="section-title">Start with the participant.</h2>
+                        <p class="home-label">Shared host capability</p>
+                        <h3 class="home-title" id="ai-title">Intelligence is a capability you choose.</h3>
+                        <p class="home-lede">Capsule AI Runtime lets authorized tools use compatible models and providers, local or remote where supported. Changing the connection doesn't replace your identity, relationships, or history.</p>
                     </div>
-                    <p class="section-text">
-                        Applications made participation convenient by providing accounts, storage, and services
-                        together. Personal computing and local-first software now make more arrangements
-                        practical. Hivra explores what a participant can maintain independently, while still
-                        making use of shared infrastructure.
-                    </p>
-                </div>
-                <div class="panel-grid">
-                    <article class="model-panel">
-                        <span class="panel-note">Your foundation</span>
-                        <strong>Establish a Capsule</strong>
-                        <p>Create a local identity and signing authority without registering with a mandatory Hivra account server or directory.</p>
-                    </article>
-                    <article class="model-panel">
-                        <span class="panel-note">Your relationships</span>
-                        <strong>Connect as independent parties</strong>
-                        <p>When two people connect through Hivra, each Capsule keeps its own signed side of the relationship.</p>
-                    </article>
-                    <article class="model-panel">
-                        <span class="panel-note">Your applications</span>
-                        <strong>Add useful software</strong>
-                        <p>Applications provide interfaces and specialized work. Their access is bounded; they do not become the source of your Capsule identity.</p>
-                    </article>
+                    <ol class="ai-chain" aria-label="AI request and authority">
+                        <li><span class="home-label">01 / You</span>Choose a connection and allow a specific use.</li>
+                        <li><span class="home-label">02 / Runtime</span>Sends only the context allowed for that request.</li>
+                        <li><span class="home-label">03 / Model</span>Returns an explanation or proposal. It grants no permission to act.</li>
+                    </ol>
                 </div>
             </section>
 
-            <section class="section reveal" style="--reveal-delay: 100ms">
-                <span class="eyebrow">Pairwise relationships</span>
-                <h2 class="section-title">Two Capsules can establish a private relationship.</h2>
-                <p class="section-text">
-                    A channel delivers messages between the two Capsules. Each keeps its own signed
-                    side of the relationship, so the relationship can remain when an application is
-                    closed or unavailable.
-                </p>
-                <div class="axis-grid">
-                    <article class="model-panel">
-                        <strong>Mutual recognition</strong>
-                        <p>Relationships are established between two Capsules through an explicit invitation and acceptance.</p>
-                    </article>
-                    <article class="model-panel">
-                        <strong>Each side speaks for itself</strong>
-                        <p>Signed evidence lets each side verify the other. Carrying a message gives an intermediary no authority to sign for either participant.</p>
-                    </article>
-                    <article class="model-panel">
-                        <strong>Access is a separate decision</strong>
-                        <p>A relationship alone grants no general access to private data or permission to act on someone's behalf.</p>
-                    </article>
-                    <article class="model-panel">
-                        <strong>Private by default</strong>
-                        <p>There is no global discovery directory. Public visibility would need a separate application and an explicit sharing choice.</p>
-                    </article>
-                    <article class="model-panel">
-                        <strong>Useful between interactions</strong>
-                        <p>A quiet relationship remains in retained history. Reaching the other participant still requires an available delivery channel.</p>
-                    </article>
-                    <article class="model-panel">
-                        <strong>Recovery needs preparation</strong>
-                        <p>A recovery phrase restores identity. Restoring history needs a compatible backup or available authenticated history as well.</p>
-                    </article>
-                </div>
-            </section>
-
-            <section id="existing-services" class="section reveal" style="--reveal-delay: 130ms">
-                <h2 class="section-title">Use Hivra alongside existing services.</h2>
-                <p class="section-text">
-                    Only you need a Capsule to use a supported external service through Hivra.
-                    Banks, hospitals, and other organizations keep their existing accounts, portals,
-                    and records. A compatible app can use the service's existing interface with your
-                    permission.
-                </p>
-                <div class="boundary-grid">
-                    <article class="model-panel">
-                        <strong>You and a hospital</strong>
-                        <p>You keep using the hospital's patient portal. A future personal health app could help you organize copies of the records you receive there.</p>
-                    </article>
-                    <article class="model-panel">
-                        <strong>You and a bank</strong>
-                        <p>You keep your account with the bank. A future personal finance app could help you organize the statements you already receive.</p>
-                    </article>
-                </div>
-            </section>
-
-            <section id="test-downloads" class="section reveal" style="--reveal-delay: 160ms">
-                <div class="two-col">
+            <section id="existing-services" class="home-chapter" aria-labelledby="services-title">
+                <p class="home-kicker"><span>05</span> Existing infrastructure</p>
+                <h2 class="home-title" id="services-title">The world doesn't need to adopt Hivra.</h2>
+                <p class="home-lede">Use Hivra alongside existing services. Your exchange or social platform can keep its own accounts, records, and interfaces. The service operator does not need a Capsule.</p>
+                <div class="route-grid">
                     <article>
-                        <span class="eyebrow">Available to test</span>
-                        <h2 class="section-title">A working experimental runtime.</h2>
-                        <p class="section-text">Hivra v1.0.7-test2 is a test prerelease for macOS and Android. See the <a href="https://github.com/WSorr/Hivra-App/releases/tag/v1.0.7-test2">release notes and SHA-256 checksums</a>.</p>
-                        <div class="hero-actions">
-                            <a class="release-link" href="https://github.com/WSorr/Hivra-App/releases/download/v1.0.7-test2/hivra_app-v1.0.7-test2-macos-universal.zip">Download macOS ZIP</a>
-                            <a class="release-link" href="https://github.com/WSorr/Hivra-App/releases/download/v1.0.7-test2/hivra_app-v1.0.7-test2-android-universal.apk">Download Android APK</a>
-                        </div>
-                        <div class="panel-grid">
-                            <div class="model-panel">
-                                <strong>Implemented in 1.x</strong>
-                                <p>Local Capsule identity, signed history, invitation-based relationships, and a host for installed plugins.</p>
-                            </div>
-                            <div class="model-panel">
-                                <strong>Experimental release</strong>
-                                <p>Packaged launch and restart checks passed. Full recovery and migration qualification is deferred; the macOS build is unsigned and not notarized.</p>
-                            </div>
-                            <div class="model-panel">
-                                <strong>Development continues</strong>
-                                <p>Source changes and plugin work can be ahead of released builds. See <a href="https://github.com/WSorr/Hivra-App/blob/main/docs/development-control.md">current development status</a> for their evidence and limits.</p>
-                            </div>
-                        </div>
+                        <h3>Capsule to Capsule</h3>
+                        <p class="route-path">Person A &harr; private link &harr; Person B</p>
+                        <p>Independent participants express intentions, accept invitations, and keep their own sides of the relationship. <a class="home-link" href="#relationships">Pair checks</a> are specific to those two participants and the state being checked.</p>
                     </article>
                     <article>
-                        <span class="eyebrow">Research direction</span>
-                        <h2 class="section-title">What this could make possible.</h2>
-                        <p class="section-text">Hivra combines known technical capabilities. Its wider applications remain questions to explore, not promised outcomes.</p>
-                        <div class="model-panel">
-                            <strong>More work at the edge</strong>
-                            <p>Local computing and AI tools may let participants do more themselves, while shared services remain useful.</p>
-                        </div>
-                        <div class="model-panel">
-                            <strong>More ways to communicate</strong>
-                            <p>Peer-to-peer networking may widen delivery options. Reachability and infrastructure dependencies still need testing.</p>
-                        </div>
-                        <div class="model-panel">
-                            <strong>Independent continuation</strong>
-                            <p>Continuing the same Capsule through a separate implementation is a research goal, not a demonstrated interoperability guarantee.</p>
-                        </div>
+                        <h3>Capsule to external service</h3>
+                        <p class="route-path">Your Capsule &rarr; permitted tool &rarr; existing API</p>
+                        <p><a class="home-link" href="#jack">Jack</a> and <a class="home-link" href="#moltbook">Moltbook</a> are examples. You grant a tool access to a service. The runtime applies credentials from protected storage, such as Keychain on macOS, to permitted requests without handing them to the WASM code. An authorized VPS executor can receive the credentials it needs.</p>
                     </article>
                 </div>
+                <p class="home-note">Service activity stays with the relevant tool and provider; it doesn't automatically go into the Core Ledger. Banks and hospitals are possible future integrations, not available Hivra features.</p>
             </section>
 
-            <section class="section reveal" style="--reveal-delay: 190ms">
-                <span class="eyebrow">Applications in practice</span>
-                <h2 class="section-title">Software works within granted access.</h2>
-                <p class="section-text">
-                    Applications provide useful interfaces and workflows. The runtime mediates their access;
-                    external services execute permitted requests and return evidence of the outcome.
-                    Running locally or remotely does not by itself grant authority.
-                </p>
-                <div class="capsule-chart">
-                    <ul class="interaction-status" aria-label="Capsule interaction stages">
-                        <li class="status-chip active" data-stage="request">Goal enters capability</li>
-                        <li class="status-chip" data-stage="decision">Capability decides</li>
-                        <li class="status-chip" data-stage="execute">Adapter executes</li>
-                        <li class="status-chip" data-stage="reconcile">Receipt reconciled</li>
-                        <li class="status-chip" data-stage="result">Result returns</li>
-                    </ul>
-                    <div class="interaction-graph" data-capsule-interaction>
-                        <svg class="graph-svg" viewBox="0 0 900 258" preserveAspectRatio="none" aria-hidden="true">
-                            <path id="edge-person-capability" class="graph-edge edge-request active" d="M72 62 C240 62 280 62 430 62"></path>
-                            <path id="edge-capability-adapter" class="graph-edge edge-decision" d="M470 62 C650 62 690 62 828 62"></path>
-                            <path id="edge-adapter-receipt" class="graph-edge edge-exec" d="M828 62 C750 118 590 118 450 170"></path>
-                            <path id="edge-receipt-capability" class="graph-edge edge-reconcile" d="M450 170 C600 170 470 102 430 102"></path>
-                            <path id="edge-capability-person" class="graph-edge edge-result" d="M430 62 C350 38 172 38 72 62"></path>
-                        </svg>
-                        <span class="graph-token" aria-hidden="true"></span>
-                        <div class="graph-node node-person active">
-                            <strong>Person / Capsule</strong>
-                            <span class="graph-chip">Continuity root</span>
-                        </div>
-                        <div class="graph-node node-capability active">
-                            <strong>Capability Owner</strong>
-                            <span class="graph-chip">One decision path</span>
-                        </div>
-                        <div class="graph-node node-adapter">
-                            <strong>Capability Adapter</strong>
-                            <span class="graph-chip">Execution</span>
-                        </div>
-                        <div class="graph-node node-receipt">
-                            <strong>Receipt / Reconciliation</strong>
-                            <span class="graph-chip">Verified outcome</span>
-                        </div>
-                    </div>
-                    <p class="chart-caption">This diagram illustrates one application request. Its result stays with the responsible application; it does not automatically become part of the Capsule's foundational history.</p>
+            <section id="collective-activity" class="home-chapter home-split" aria-labelledby="collective-title">
+                <div>
+                    <p class="home-kicker"><span>06</span> Working together</p>
+                    <h2 class="home-title" id="collective-title">From shared intentions to collective activity.</h2>
+                    <p class="home-lede">People can know one another before they choose to work together. With a shared intention, independent participants can choose to exchange knowledge, combine their capabilities, or build something together.</p>
+                    <p class="home-note">Over time, projects, communities, and organizations can grow out of those choices without becoming the owners of each person's digital history. The diagram is a possible direction, not a claim that Hivra runs collective governance or shared trading today.</p>
                 </div>
+                <figure class="scheme-panel">
+                    <svg class="scheme" viewBox="0 0 440 226" role="img" aria-labelledby="group-title" aria-describedby="group-desc" focusable="false">
+                        <title id="group-title">Independent participants working together</title>
+                        <desc id="group-desc">Three peer Capsules connect around a shared intention. The dotted boundary marks a possible project or community; it is not a controlling Capsule or an organization that owns the participants' history.</desc>
+                        <rect class="future" x="12" y="15" width="416" height="197" rx="18"/>
+                        <text class="diagram-code" x="28" y="41">POSSIBLE PROJECT OR COMMUNITY</text>
+                        <path class="wire" d="M90 105l130 66 130-66 M149 101h142"/>
+                        <rect class="core" x="30" y="64" width="119" height="55" rx="10"/>
+                        <rect class="core" x="291" y="64" width="119" height="55" rx="10"/>
+                        <rect class="core" x="156" y="151" width="128" height="45" rx="10"/>
+                        <circle class="root-port" cx="45" cy="91" r="4"/>
+                        <circle class="root-port" cx="306" cy="91" r="4"/>
+                        <circle class="root-port" cx="170" cy="173" r="4"/>
+                        <text x="58" y="97">Capsule A</text>
+                        <text x="319" y="97">Capsule B</text>
+                        <text x="184" y="179">Capsule C</text>
+                        <rect class="external" x="157" y="90" width="126" height="27" rx="6"/>
+                        <text class="diagram-note" text-anchor="middle" x="220" y="108">Shared intention</text>
+                    </svg>
+                    <figcaption class="scheme-caption"><b>Concept sketch</b> Shared work does not require a central owner.</figcaption>
+                </figure>
             </section>
 
-            <section class="section reveal" style="--reveal-delay: 220ms">
-                <div class="cta-panel">
-                    <div>
-                        <span class="eyebrow">Explore Hivra</span>
-                        <h2>Read the architecture. Inspect the experiment.</h2>
-                        <p class="section-text">
-                            Follow the reasoning, inspect the technical evidence, or try a published test build.
-                        </p>
+            <section id="v2" class="home-chapter home-split research-chapter" aria-labelledby="v2-title">
+                <div>
+                    <p class="home-kicker"><span>07</span> V2 research / design only</p>
+                    <h2 class="home-title" id="v2-title">An environment that evolves with you.</h2>
+                    <p class="home-lede">What if your Capsule could gain tools that its original developers never anticipated? A chosen AI could help you create, test, and adapt a tool. You would decide what to accept, without granting the AI permission to rewrite Core or expand access.</p>
+                    <div class="home-stack">
+                        <p>Two owners could start with the same tools and develop very different Capsules over time. Their tools could outlast any particular model, and people could share and improve tools through trusted relationships while keeping their own versions.</p>
+                        <p>We are exploring whether these exchanges can create a form of <b>distributed collective intelligence</b> without a central owner. These are research questions, not features of 1.x.</p>
                     </div>
-                    <div class="cta-links">
-                        <a href="about.html" class="cta-link">Go to About</a>
-                        <a href="#test-downloads" class="release-link">Download test build</a>
-                    </div>
+                    <p class="home-note"><a class="home-link" href="https://github.com/WSorr/Hivra-App/blob/main/docs/architecture-v2-blueprint.md">Read the V2 architecture blueprint</a>.</p>
                 </div>
+                <figure class="scheme-panel">
+                    <svg class="scheme" viewBox="0 0 440 215" role="img" aria-labelledby="evolve-title" aria-describedby="evolve-desc" focusable="false">
+                        <title id="evolve-title">Two Capsules can take different paths</title>
+                        <desc id="evolve-desc">Two owners begin with the same set of tools and retain independent identities. They choose different tools to add, adapt, and keep.</desc>
+                        <text class="diagram-code" x="24" y="27">SAME STARTING TOOLS</text>
+                        <path class="rail-wire" d="M24 111h392"/>
+                        <path class="wire" d="M136 73h30l24-17h92 M136 150h30l24 17h92"/>
+                        <rect class="core" x="24" y="49" width="112" height="47" rx="9"/>
+                        <rect class="core" x="24" y="127" width="112" height="47" rx="9"/>
+                        <text x="39" y="78">Capsule A</text>
+                        <text x="39" y="156">Capsule B</text>
+                        <circle class="port" cx="190" cy="56" r="3"/>
+                        <circle class="port" cx="190" cy="167" r="3"/>
+                        <rect class="future" x="282" y="34" width="134" height="44" rx="9"/>
+                        <rect class="future" x="282" y="145" width="134" height="44" rx="9"/>
+                        <text x="295" y="61">Tools A keeps</text>
+                        <text x="295" y="172">Tools B keeps</text>
+                        <text class="diagram-note" x="189" y="90">Create and test</text>
+                        <text class="diagram-note" x="189" y="142">Adapt and share</text>
+                    </svg>
+                    <figcaption class="scheme-caption"><b>Research</b> The same starting tools can lead to different capabilities.</figcaption>
+                </figure>
+            </section>
+
+            <section id="test-downloads" class="home-chapter release-panel" aria-labelledby="release-title">
+                <p class="home-kicker">Available to test</p>
+                <h2 class="home-title" id="release-title">Try the 1.x runtime.</h2>
+                <p class="home-lede">Hivra v1.0.7-test3 is a test prerelease for macOS and Android. See the <a class="home-link" href="https://github.com/WSorr/Hivra-App/releases/tag/v1.0.7-test3">release notes and SHA-256 checksums</a>.</p>
+                <div class="home-actions">
+                    <a class="home-button home-button--primary" href="https://github.com/WSorr/Hivra-App/releases/download/v1.0.7-test3/hivra_app-v1.0.7-test3-macos-universal.zip">Download macOS ZIP</a>
+                    <a class="home-button" href="https://github.com/WSorr/Hivra-App/releases/download/v1.0.7-test3/hivra_app-v1.0.7-test3-android-universal.apk">Download Android APK</a>
+                    <a class="home-button" href="about.html">Go to About</a>
+                </div>
+                <p class="home-note"><b>macOS first launch.</b> Gatekeeper blocks standard opening of this ad hoc signed test build because it is not notarized. The Android APK uses a test signature.</p>
+                <p class="home-note">See the <a class="home-link" href="https://github.com/WSorr/Hivra-App/blob/main/docs/development-control.md">current development status</a> for work beyond this test build.</p>
             </section>
         </div>
     </main>
@@ -925,294 +359,24 @@
     </footer>
 
     <script>
-        (function () {
-            var headerContainer = document.querySelector('.header-container');
-            var navToggle = document.querySelector('.nav-toggle');
+        (() => {
+            const header = document.querySelector('.header-container');
+            const toggle = document.querySelector('.nav-toggle');
 
-            function each(list, callback) {
-                Array.prototype.forEach.call(list, callback);
+            function setNavigation(open) {
+                header.classList.toggle('nav-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
             }
 
-            function addClass(element, className) {
-                if (element && element.classList) {
-                    element.classList.add(className);
+            toggle.addEventListener('click', () => setNavigation(toggle.getAttribute('aria-expanded') === 'false'));
+            header.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    setNavigation(false);
+                    toggle.focus();
                 }
-            }
-
-            function removeClass(element, className) {
-                if (element && element.classList) {
-                    element.classList.remove(className);
-                }
-            }
-
-            function toggleClass(element, className, enabled) {
-                if (!element || !element.classList) {
-                    return;
-                }
-
-                if (enabled) {
-                    element.classList.add(className);
-                } else {
-                    element.classList.remove(className);
-                }
-            }
-
-            function ready(callback) {
-                if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', callback);
-                } else {
-                    callback();
-                }
-            }
-
-            function closestChart(element) {
-                var current = element;
-                while (current && current !== document) {
-                    if (current.classList && current.classList.contains('capsule-chart')) {
-                        return current;
-                    }
-                    current = current.parentNode;
-                }
-                return element;
-            }
-
-            if (headerContainer && navToggle) {
-                navToggle.addEventListener('click', function () {
-                    var isOpen = headerContainer.classList.toggle('nav-open');
-                    navToggle.setAttribute('aria-expanded', String(isOpen));
-                });
-            }
-
-            function setupCapsuleInteraction() {
-                var graphs = document.querySelectorAll('[data-capsule-interaction]');
-                if (!graphs.length) {
-                    return;
-                }
-
-                each(graphs, function (graphRoot) {
-                    var chartRoot = closestChart(graphRoot);
-                    var svg = graphRoot.querySelector('.graph-svg');
-                    var token = graphRoot.querySelector('.graph-token');
-                    var statusChips = chartRoot.querySelectorAll('.status-chip');
-                    var viewBox = { width: 900, height: 258 };
-                    var segments;
-
-                    if (!svg || !token || !statusChips.length) {
-                        return;
-                    }
-
-                    if (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) {
-                        viewBox.width = svg.viewBox.baseVal.width;
-                        viewBox.height = svg.viewBox.baseVal.height;
-                    }
-
-                    function setPath(id, pathData) {
-                        var path = svg.querySelector('#' + id);
-                        if (path) {
-                            path.setAttribute('d', pathData);
-                        }
-                    }
-
-                    function applyResponsivePaths() {
-                        var mobile = graphRoot.clientWidth <= 720;
-                        if (mobile) {
-                            setPath('edge-person-capability', 'M170 62 C350 62 550 62 730 62');
-                            setPath('edge-capability-adapter', 'M730 78 C730 118 730 160 730 205');
-                            setPath('edge-adapter-receipt', 'M730 220 C550 220 350 220 170 220');
-                            setPath('edge-receipt-capability', 'M170 205 C350 170 550 115 730 78');
-                            setPath('edge-capability-person', 'M730 48 C550 24 350 24 170 48');
-                        } else {
-                            setPath('edge-person-capability', 'M72 62 C240 62 280 62 430 62');
-                            setPath('edge-capability-adapter', 'M470 62 C650 62 690 62 828 62');
-                            setPath('edge-adapter-receipt', 'M828 62 C750 118 590 118 450 170');
-                            setPath('edge-receipt-capability', 'M450 170 C600 170 470 102 430 102');
-                            setPath('edge-capability-person', 'M430 62 C350 38 172 38 72 62');
-                        }
-                    }
-
-                    function makeSegment(id, chipIndex, activeNodes, activeEdge, duration) {
-                        var path = svg.querySelector('#' + id);
-                        if (!path || !path.getTotalLength) {
-                            return null;
-                        }
-
-                        return {
-                            path: path,
-                            chipIndex: chipIndex,
-                            activeNodes: activeNodes,
-                            activeEdge: activeEdge,
-                            duration: duration,
-                            length: path.getTotalLength()
-                        };
-                    }
-
-                    function updateSegmentLengths() {
-                        var i;
-                        for (i = 0; i < segments.length; i += 1) {
-                            segments[i].length = segments[i].path.getTotalLength();
-                        }
-                    }
-
-                    function setActiveSegment(segment) {
-                        var nodes = {
-                            person: graphRoot.querySelector('.node-person'),
-                            capability: graphRoot.querySelector('.node-capability'),
-                            adapter: graphRoot.querySelector('.node-adapter'),
-                            receipt: graphRoot.querySelector('.node-receipt')
-                        };
-                        var edges = {
-                            request: graphRoot.querySelector('.edge-request'),
-                            decision: graphRoot.querySelector('.edge-decision'),
-                            execute: graphRoot.querySelector('.edge-exec'),
-                            reconcile: graphRoot.querySelector('.edge-reconcile'),
-                            result: graphRoot.querySelector('.edge-result')
-                        };
-                        var edgeKeys = ['request', 'decision', 'execute', 'reconcile', 'result'];
-                        var nodeKeys = ['person', 'capability', 'adapter', 'receipt'];
-                        var i;
-
-                        for (i = 0; i < statusChips.length; i += 1) {
-                            toggleClass(statusChips[i], 'active', i === segment.chipIndex);
-                        }
-
-                        for (i = 0; i < edgeKeys.length; i += 1) {
-                            removeClass(edges[edgeKeys[i]], 'active');
-                        }
-                        addClass(edges[segment.activeEdge], 'active');
-
-                        for (i = 0; i < nodeKeys.length; i += 1) {
-                            removeClass(nodes[nodeKeys[i]], 'active');
-                        }
-                        for (i = 0; i < segment.activeNodes.length; i += 1) {
-                            addClass(nodes[segment.activeNodes[i]], 'active');
-                        }
-                    }
-
-                    applyResponsivePaths();
-
-                    segments = [
-                        makeSegment('edge-person-capability', 0, ['person', 'capability'], 'request', 0.2),
-                        makeSegment('edge-capability-adapter', 1, ['capability', 'adapter'], 'decision', 0.2),
-                        makeSegment('edge-adapter-receipt', 2, ['adapter', 'receipt'], 'execute', 0.2),
-                        makeSegment('edge-receipt-capability', 3, ['receipt', 'capability'], 'reconcile', 0.2),
-                        makeSegment('edge-capability-person', 4, ['capability', 'person'], 'result', 0.2)
-                    ].filter(function (segment) {
-                        return !!segment;
-                    });
-
-                    if (!segments.length || !window.requestAnimationFrame) {
-                        return;
-                    }
-
-                    addClass(graphRoot, 'is-js-driven');
-
-                    window.addEventListener('resize', function () {
-                        applyResponsivePaths();
-                        updateSegmentLengths();
-                    });
-
-                    var cycleDuration = 7000;
-                    var startTime = window.performance && performance.now ? performance.now() : Date.now();
-
-                    function animate(now) {
-                        var currentTime = typeof now === 'number' ? now : Date.now();
-                        var elapsed = (currentTime - startTime) % cycleDuration;
-                        var remaining = elapsed / cycleDuration;
-                        var segment = segments[segments.length - 1];
-                        var localProgress = 1;
-                        var i;
-
-                        for (i = 0; i < segments.length; i += 1) {
-                            if (remaining <= segments[i].duration) {
-                                segment = segments[i];
-                                localProgress = segments[i].duration === 0 ? 0 : remaining / segments[i].duration;
-                                break;
-                            }
-                            remaining -= segments[i].duration;
-                        }
-
-                        var point = segment.path.getPointAtLength(Math.max(0, Math.min(segment.length, segment.length * localProgress)));
-                        var bounds = graphRoot.getBoundingClientRect();
-                        var x = (point.x / viewBox.width) * bounds.width - 7;
-                        var y = (point.y / viewBox.height) * bounds.height - 7;
-
-                        token.style.left = x + 'px';
-                        token.style.top = y + 'px';
-                        setActiveSegment(segment);
-
-                        requestAnimationFrame(animate);
-                    }
-
-                    requestAnimationFrame(animate);
-                });
-            }
-
-            function setupReveal() {
-                var revealItems = document.querySelectorAll('.reveal');
-                if (!revealItems.length) {
-                    return;
-                }
-
-                function markVisible(element) {
-                    if (window.requestAnimationFrame) {
-                        requestAnimationFrame(function () {
-                            addClass(element, 'is-visible');
-                        });
-                    } else {
-                        addClass(element, 'is-visible');
-                    }
-                }
-
-                function isInViewport(element) {
-                    var rect = element.getBoundingClientRect();
-                    return rect.top < window.innerHeight && rect.bottom > 0;
-                }
-
-                function revealNow() {
-                    each(revealItems, function (element) {
-                        if (isInViewport(element)) {
-                            markVisible(element);
-                        }
-                    });
-                }
-
-                if (!('IntersectionObserver' in window)) {
-                    revealNow();
-                    return;
-                }
-
-                var revealObserver = new IntersectionObserver(function (entries, observer) {
-                    each(entries, function (entry) {
-                        if (!entry.isIntersecting) {
-                            return;
-                        }
-                        markVisible(entry.target);
-                        observer.unobserve(entry.target);
-                    });
-                }, {
-                    threshold: 0.12,
-                    rootMargin: '0px 0px -5% 0px'
-                });
-
-                each(revealItems, function (element) {
-                    revealObserver.observe(element);
-                });
-                revealNow();
-
-                window.addEventListener('scroll', function () {
-                    if (window.requestAnimationFrame) {
-                        requestAnimationFrame(revealNow);
-                    } else {
-                        revealNow();
-                    }
-                });
-            }
-
-            ready(function () {
-                setupReveal();
-                setupCapsuleInteraction();
             });
-        }());
+        })();
     </script>
 </body>
 </html>
