@@ -78,13 +78,19 @@
                         <a href="about.html" class="home-button home-button--primary">Read architecture</a>
                         <a href="network-v2.html" class="home-button">Open state explorer</a>
                     </div>
-                    <a href="#test-downloads" class="home-link hero-download">Download test build</a>
                 </div>
 
-                <figure class="scheme-panel">
-                    <svg class="scheme" viewBox="0 0 408 353" role="img" aria-labelledby="map-title" aria-describedby="map-desc" focusable="false">
+                <figure class="scheme-panel capsule-map">
+                    <svg id="capsule-map-diagram" class="scheme" viewBox="0 0 408 353" role="img" aria-labelledby="map-title" aria-describedby="map-desc" focusable="false">
                         <title id="map-title">One Capsule and the capabilities around it</title>
                         <desc id="map-desc">The Core holds identity, signed history, and trusted links. Built-in Capsule Analyst can use the shared AI Runtime with replaceable models. The installed Jack and Moltbook drones reach their own external services; Moltbook can use the AI Runtime. Other Capsules are optional peers. Future drones are an extension of the model, not required tools.</desc>
+                        <defs>
+                            <path id="map-analyst-ai" d="M199 162h10" pathLength="100"/>
+                            <path id="map-moltbook-ai" d="M204 203v-7h90v-8" pathLength="100"/>
+                            <path id="map-jack-exchange" d="M85 261v41" pathLength="100"/>
+                            <path id="map-moltbook-network" d="M204 261v41" pathLength="100"/>
+                            <path id="map-optional-peer" d="M378 83h22v242h-22" pathLength="100"/>
+                        </defs>
                         <rect class="scope" x="14" y="12" width="379" height="264" rx="16"/>
                         <text class="diagram-code" x="30" y="37">YOUR CAPSULE</text>
                         <rect class="core" x="30" y="50" width="348" height="67" rx="10"/>
@@ -92,8 +98,18 @@
                         <text x="60" y="79">Core</text>
                         <text class="diagram-note" x="44" y="101">Identity, signed history, trusted links</text>
                         <path class="rail-wire" d="M30 127H378"/>
-                        <path class="wire" d="M199 162h10 M204 203v-7h90v-8 M85 261v41 M204 261v41"/>
-                        <path class="trust-wire" d="M378 83h22v242h-22"/>
+                        <use class="wire" href="#map-analyst-ai"/>
+                        <use class="wire" href="#map-moltbook-ai"/>
+                        <use class="wire" href="#map-jack-exchange"/>
+                        <use class="wire" href="#map-moltbook-network"/>
+                        <use class="trust-wire" href="#map-optional-peer"/>
+                        <g aria-hidden="true">
+                            <use class="map-pulse" href="#map-analyst-ai"/>
+                            <use class="map-pulse map-pulse--inference" href="#map-moltbook-ai"/>
+                            <use class="map-pulse map-pulse--exchange" href="#map-jack-exchange"/>
+                            <use class="map-pulse map-pulse--network" href="#map-moltbook-network"/>
+                            <use class="map-pulse map-pulse--peer" href="#map-optional-peer"/>
+                        </g>
                         <rect class="module" x="30" y="137" width="169" height="51" rx="9"/>
                         <text x="42" y="158">Capsule Analyst</text>
                         <text class="diagram-note" x="42" y="176">Built-in personal context</text>
@@ -118,7 +134,11 @@
                         <text class="diagram-compact" text-anchor="middle" x="323" y="323">Other Capsules</text>
                         <text class="diagram-note" text-anchor="middle" x="323" y="339">Optional peers</text>
                     </svg>
-                    <figcaption class="scheme-caption"><b>Capsule map</b> The foundation stays yours as the tools change.</figcaption>
+                    <figcaption class="scheme-caption">
+                        <b>Capsule map</b>
+                        <span>The foundation stays yours as the tools change.</span>
+                        <button class="map-replay" type="button" aria-controls="capsule-map-diagram" hidden>Replay animation</button>
+                    </figcaption>
                 </figure>
             </section>
 
@@ -329,18 +349,6 @@
                 </figure>
             </section>
 
-            <section id="test-downloads" class="home-chapter release-panel" aria-labelledby="release-title">
-                <p class="home-kicker">Available to test</p>
-                <h2 class="home-title" id="release-title">Try the 1.x runtime.</h2>
-                <p class="home-lede">Hivra v1.0.7-test3 is a test prerelease for macOS and Android. See the <a class="home-link" href="https://github.com/WSorr/Hivra-App/releases/tag/v1.0.7-test3">release notes and SHA-256 checksums</a>.</p>
-                <div class="home-actions">
-                    <a class="home-button home-button--primary" href="https://github.com/WSorr/Hivra-App/releases/download/v1.0.7-test3/hivra_app-v1.0.7-test3-macos-universal.zip">Download macOS ZIP</a>
-                    <a class="home-button" href="https://github.com/WSorr/Hivra-App/releases/download/v1.0.7-test3/hivra_app-v1.0.7-test3-android-universal.apk">Download Android APK</a>
-                    <a class="home-button" href="about.html">Go to About</a>
-                </div>
-                <p class="home-note"><b>macOS first launch.</b> Gatekeeper blocks standard opening of this ad hoc signed test build because it is not notarized. The Android APK uses a test signature.</p>
-                <p class="home-note">See the <a class="home-link" href="https://github.com/WSorr/Hivra-App/blob/main/docs/development-control.md">current development status</a> for work beyond this test build.</p>
-            </section>
         </div>
     </main>
 
@@ -376,6 +384,45 @@
                     toggle.focus();
                 }
             });
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            const map = document.querySelector('.capsule-map');
+            const replay = map.querySelector('.map-replay');
+
+            function playMap() {
+                // Restart the CSS animation without forcing layout.
+                map.classList.remove('map-running');
+                requestAnimationFrame(() => requestAnimationFrame(() => map.classList.add('map-running')));
+            }
+
+            replay.hidden = false;
+            replay.addEventListener('click', playMap);
+
+            if (!('IntersectionObserver' in window)) {
+                playMap();
+                return;
+            }
+
+            const entrances = new IntersectionObserver((entries, observer) => {
+                for (const { target, intersectionRatio } of entries) {
+                    if (intersectionRatio < (target === map ? 0.6 : 0.16)) {
+                        continue;
+                    }
+
+                    observer.unobserve(target);
+                    if (target === map) {
+                        playMap();
+                    } else {
+                        target.classList.add('home-arrived');
+                    }
+                }
+            }, { threshold: [0.16, 0.6] });
+
+            entrances.observe(map);
+            document.querySelectorAll('section.home-chapter').forEach(section => entrances.observe(section));
         })();
     </script>
 </body>
