@@ -122,14 +122,6 @@
     color: var(--text);
 }
 
-.hero-download {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 4px;
-    font-size: 0.92rem;
-}
-
 .home-chapter,
 .use-case {
     scroll-margin-top: calc(var(--header-height) + 18px);
@@ -265,6 +257,31 @@
     stroke-dasharray: 4 4;
 }
 
+.capsule-map .trust-wire {
+    stroke-dasharray: 1.4 1.4;
+}
+
+.map-pulse {
+    fill: none;
+    stroke: #ddfff9;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 16 112;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.map-pulse--inference { --pulse-delay: 400ms; }
+.map-pulse--exchange { --pulse-delay: 720ms; }
+.map-pulse--network { --pulse-delay: 1450ms; }
+
+.map-pulse--peer {
+    --pulse-delay: 240ms;
+    --pulse-duration: 2400ms;
+    stroke: var(--home-amber);
+}
+
 .scheme .rail-wire {
     fill: none;
     stroke: var(--home-line);
@@ -314,6 +331,24 @@
 
 .scheme-caption b {
     align-self: baseline;
+}
+
+.map-replay {
+    min-height: 44px;
+    margin-inline-start: auto;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--secondary);
+    cursor: pointer;
+    font: 700 0.76rem/1.35 var(--home-mono);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+
+.map-replay:hover {
+    color: var(--text);
 }
 
 .intent-flow {
@@ -448,16 +483,12 @@
     font-size: 0.9rem;
 }
 
-.ai-band,
-.release-panel {
+.ai-band {
+    margin-top: 28px;
     padding: clamp(20px, 4.3vw, 44px);
     border: 1px solid var(--surface-border);
     border-radius: var(--radius-lg);
     background: linear-gradient(120deg, var(--secondary-soft), transparent 64%), var(--surface);
-}
-
-.ai-band {
-    margin-top: 28px;
 }
 
 .ai-band .home-title {
@@ -524,22 +555,30 @@
     border-style: dashed;
 }
 
-.release-panel .home-title {
-    font-size: clamp(1.85rem, 3.3vw, 2.85rem);
-}
-
-.release-panel .home-note {
-    font-size: 0.94rem;
-}
-
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-    .home-hero .scheme-panel {
-        animation: map-enter 540ms ease-out both;
+@media (prefers-reduced-motion: no-preference) {
+    .map-running .map-pulse {
+        animation: map-pulse var(--pulse-duration, 1100ms) linear var(--pulse-delay, 0ms) both;
     }
 
-    @keyframes map-enter {
-        from { opacity: 0.84; transform: translateY(7px); }
+    .home-arrived {
+        animation: chapter-arrive 440ms ease-out both;
+    }
+
+    @keyframes map-pulse {
+        0% { opacity: 0; stroke-dashoffset: 16; }
+        15%, 85% { opacity: 1; }
+        100% { opacity: 0; stroke-dashoffset: -100; }
+    }
+
+    @keyframes chapter-arrive {
+        from { opacity: 0.86; transform: translateY(12px); }
         to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-replay {
+        display: none;
     }
 }
 
